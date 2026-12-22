@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+
+  --color-ink-950: #05080f;
+  --color-ink-900: #080e18;
+  --color-ink-850: #0b1320;
+  --color-ink-800: #0e1828;
+  --color-ink-700: #142134;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scrollbar-color: #1e293b transparent;
+    scrollbar-width: thin;
+  }
+
+  body {
+    min-width: 320px;
+    overflow-x: hidden;
+    background-color: var(--color-ink-950);
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(56, 189, 248, 0.25);
+    color: #f8fafc;
+  }
+
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid rgba(56, 189, 248, 0.7);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #1e293b;
+    border: 2px solid #05080f;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #334155;
+  }
+}
+
+/* Subtle ambient lighting for the application shell. */
+.app-backdrop {
+  background-image:
+    radial-gradient(800px 400px at 18% -10%, rgba(56, 189, 248, 0.08), transparent 65%),
+    radial-gradient(700px 380px at 88% -14%, rgba(37, 99, 235, 0.06), transparent 70%);
+}
+
+/* Faint structural grid, faded out toward the content. */
+.grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
+}
+
+/* ── React Flow theming ──────────────────────────────────────────────── */
+
+.react-flow__node {
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow .react-flow__controls {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  background-color: rgba(8, 14, 24, 0.9);
+  box-shadow: 0 18px 36px -24px rgba(2, 6, 23, 0.9);
+}
+
+.react-flow .react-flow__controls-button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background-color: transparent;
+  color: #94a3b8;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.react-flow .react-flow__controls-button:last-child {
+  border-bottom: none;
+}
+
+.react-flow .react-flow__controls-button:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+}
+
+.react-flow .react-flow__controls-button svg {
+  max-width: 12px;
+  max-height: 12px;
+  fill: currentColor;
+}
+
+.react-flow .react-flow__minimap {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  background-color: rgba(8, 14, 24, 0.85);
+}
+
+.react-flow .react-flow__minimap-mask {
+  fill: rgba(2, 6, 23, 0.7);
+}

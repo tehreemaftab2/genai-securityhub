@@ -1,0 +1,8 @@
+{
+  "name": "Sentinel AI",
+  "description": "Real-world AI-powered cybersecurity platform for email, WhatsApp, Instagram, and Facebook threat detection, unified cross-platform correlation, VirusTotal intelligence, Wazuh endpoint monitoring, and Gemini-assisted investigation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
